@@ -2,7 +2,7 @@ import { Link, createFileRoute } from "@tanstack/react-router";
 import { profile, ui } from "../content";
 import { useLang } from "../langContext";
 import { GithubIcon, SideShell } from "../sideShell";
-import { TextAnimate } from "../textAnimate";
+import { TypingAnimation } from "../typingAnimation";
 
 export const Route = createFileRoute("/")({
   component: Portfolio,
@@ -17,18 +17,22 @@ function Portfolio() {
       <article className="article">
         <div className="heroHead">
           <img className="heroAvatar" src={profile.avatar} alt={profile.name} width={56} height={56} />
-          <TextAnimate as="h2" className="postTitle heroName">
+          <TypingAnimation as="h2" className="postTitle heroName">
             {profile.name}
-          </TextAnimate>
+          </TypingAnimation>
         </div>
         <div className="meta">
-          <TextAnimate as="span">{t.hero.role}</TextAnimate>
+          <TypingAnimation as="span" showCursor={false}>
+            {t.hero.role}
+          </TypingAnimation>
         </div>
         <div className="prose">
-          <TextAnimate as="p" className="heroTagline">
+          <TypingAnimation as="p" className="heroTagline" showCursor={false}>
             {t.hero.tagline}
-          </TextAnimate>
-          <TextAnimate as="p">{t.hero.intro}</TextAnimate>
+          </TypingAnimation>
+          <TypingAnimation as="p" showCursor={false}>
+            {t.hero.intro}
+          </TypingAnimation>
         </div>
         <div className="heroCta">
           <Link to="/projects">{t.hero.ctaProjects} →</Link>
