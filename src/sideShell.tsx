@@ -20,7 +20,9 @@ export function SideShell({ children }: { children: ReactNode }) {
   // proportional scale: keep the same composition at any viewport width
   useEffect(() => {
     const setScale = () => {
-      const s = Math.min(1, window.innerWidth / 1240);
+      const mobile = window.innerWidth < 768;
+      document.documentElement.dataset.mobile = mobile ? "true" : "false";
+      const s = mobile ? 1 : Math.min(1, window.innerWidth / 1240);
       document.documentElement.style.setProperty("--s", String(s));
     };
     setScale();
@@ -49,7 +51,7 @@ export function SideShell({ children }: { children: ReactNode }) {
       const side = document.querySelector<HTMLElement>(".side");
       const page = document.querySelector<HTMLElement>(".page");
       if (!side || !page) return;
-      if (window.matchMedia("(max-width: 1023px)").matches) {
+      if (document.documentElement.dataset.mobile === "true") {
         side.style.marginLeft = "0px";
         return;
       }
