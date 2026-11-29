@@ -17,12 +17,24 @@ export function SideShell({ children }: { children: ReactNode }) {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
+  // proportional scale: keep the same composition at any viewport width
+  useEffect(() => {
+    const setScale = () => {
+      const s = Math.min(1, window.innerWidth / 1240);
+      document.documentElement.style.setProperty("--s", String(s));
+    };
+    setScale();
+    window.addEventListener("resize", setScale);
+    return () => window.removeEventListener("resize", setScale);
+  }, []);
+
   // snap section rules and article separators onto the 36px background grid lines
   useEffect(() => {
     const align = () => {
       const main = document.querySelector("main");
       if (!main) return;
-      const mainTop = main.getBoundingClientRect().top + window.scrollY;
+      const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
+      const mainTop = (main.getBoundingClientRect().top + window.scrollY) / s;
       main.querySelectorAll<HTMLElement>(".sectionHead, .article").forEach((el) => {
         const isHead = el.classList.contains("sectionHead");
         const lineY = mainTop + el.offsetTop + (isHead ? 0 : el.offsetHeight);
@@ -43,7 +55,7 @@ export function SideShell({ children }: { children: ReactNode }) {
       }
       const cur = parseFloat(getComputedStyle(side).marginLeft);
       const origin = document.querySelector(".cursor-grid")?.getBoundingClientRect().left ?? 0;
-      const baseRel = side.getBoundingClientRect().left - origin - cur;
+      const baseRel = (side.getBoundingClientRect().left - origin) / s - cur;
       const targetX = Math.round((baseRel + 1) / 36) * 36 - 1;
       side.style.marginLeft = `${targetX - baseRel}px`;
     };

@@ -500,9 +500,10 @@ const CursorGrid = ({
 
     const locate = event => {
       const rect = container.getBoundingClientRect();
-      const x = event.clientX - rect.left;
-      const y = event.clientY - rect.top;
-      return { x, y, inside: x >= 0 && y >= 0 && x <= rect.width && y <= rect.height };
+      const scale = rect.width / Math.max(1, container.clientWidth);
+      const x = (event.clientX - rect.left) / scale;
+      const y = (event.clientY - rect.top) / scale;
+      return { x, y, inside: x >= 0 && y >= 0 && x <= container.clientWidth && y <= container.clientHeight };
     };
 
     const onPointerMove = event => {

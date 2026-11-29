@@ -63,6 +63,7 @@ body:has(.cursor-grid[data-ready]) {
 .siteRoot {
   position: relative;
   min-height: 100vh;
+  zoom: var(--s, 1);
 }
 
 .cursor-grid.bgCursorGrid {
@@ -117,7 +118,7 @@ main {
   position: sticky;
   top: 0;
   z-index: 1;
-  height: 100vh;
+  height: calc(100vh / var(--s, 1));
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -460,79 +461,6 @@ html[lang="en"] .sideNav ul a {
 }
 
 /* ===== responsive ===== */
-
-@media (max-width: 1023px) {
-  .page {
-    display: flex;
-    flex-direction: column;
-    gap: 0;
-    height: auto;
-  }
-
-  main {
-    overflow: visible;
-  }
-
-  .side {
-    position: static;
-    height: auto;
-    align-items: center;
-    justify-content: flex-start;
-    gap: 24px;
-    padding: 48px 0 0;
-  }
-
-  .sideTitle {
-    writing-mode: horizontal-tb;
-    align-self: center;
-    align-items: center;
-    width: auto;
-    border-left: none;
-    border-bottom: 2px solid var(--primary);
-    padding: 0 4px 12px;
-  }
-
-  .sideTitle:hover {
-    padding-top: 0;
-    padding-bottom: 12px;
-  }
-
-  .sideTitleGroup {
-    align-items: center;
-  }
-
-  .sideNav {
-    align-items: center;
-    gap: 16px;
-  }
-
-  .sideNav ul {
-    flex-direction: row;
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 20px;
-  }
-
-  main {
-    padding: 40px 0 24px;
-  }
-
-  .sideBottom {
-    align-items: center;
-    gap: 16px;
-    padding-left: 0;
-  }
-
-  .sideSocial,
-  .sideFooter {
-    padding-left: 0;
-  }
-
-  .sideFooter {
-    align-items: center;
-    text-align: center;
-  }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html {
