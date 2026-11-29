@@ -90,6 +90,7 @@ a {
   position: relative;
   z-index: 1;
   flex: 1;
+  width: 100%;
   max-width: 1200px;
   min-height: 100vh;
   margin: 0 auto;
@@ -146,7 +147,7 @@ main {
   gap: 4px;
   margin: 40px 0 0;
   padding: 24px 0 32px;
-  border-top: 1px dashed var(--border);
+  border-top: 1px dashed color-mix(in srgb, var(--textFaint) 60%, var(--border));
   text-align: center;
   font-family: var(--ui);
   font-size: 12px;
