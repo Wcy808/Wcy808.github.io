@@ -60,6 +60,11 @@ body:has(.cursor-grid[data-ready]) {
   background-size: auto;
 }
 
+.siteRoot {
+  position: relative;
+  min-height: 100vh;
+}
+
 .cursor-grid.bgCursorGrid {
   position: absolute;
   inset: 0;

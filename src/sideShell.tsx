@@ -42,7 +42,8 @@ export function SideShell({ children }: { children: ReactNode }) {
         return;
       }
       const cur = parseFloat(getComputedStyle(side).marginLeft);
-      const baseRel = side.getBoundingClientRect().left - page.getBoundingClientRect().left - cur;
+      const origin = document.querySelector(".cursor-grid")?.getBoundingClientRect().left ?? 0;
+      const baseRel = side.getBoundingClientRect().left - origin - cur;
       const targetX = Math.round((baseRel + 1) / 36) * 36 - 1;
       side.style.marginLeft = `${targetX - baseRel}px`;
     };
@@ -54,7 +55,7 @@ export function SideShell({ children }: { children: ReactNode }) {
   const ink = dark ? "#ffffff" : "#94a3b8";
 
   return (
-    <div className="page">
+    <div className="siteRoot">
       <CursorGrid
         className="bgCursorGrid"
         cellSize={36}
@@ -71,6 +72,7 @@ export function SideShell({ children }: { children: ReactNode }) {
         spotlight={0.3}
         clickPulse
       />
+      <div className="page">
       <header className="side">
         <Link className="sideTitle" to="/">
           <span className="sideTitleGroup">
@@ -114,6 +116,7 @@ export function SideShell({ children }: { children: ReactNode }) {
       </header>
 
       <main id="top">{children}</main>
+      </div>
     </div>
   );
 }
