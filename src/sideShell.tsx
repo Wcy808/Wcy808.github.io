@@ -98,22 +98,30 @@ export function SideShell({ children }: { children: ReactNode }) {
           <nav className="sideNav">
             <ul>
               <li>
-                <Link to="/projects">{t.nav.projects}</Link>
+                <Link to="/projects" className="navStamp">
+                  <span>{t.nav.projects}</span>
+                </Link>
               </li>
               <li>
-                <Link to="/about">{t.nav.about}</Link>
+                <Link to="/about" className="navStamp">
+                  <span>{t.nav.about}</span>
+                </Link>
               </li>
               <li>
-                <Link to="/contact">{t.nav.contact}</Link>
+                <Link to="/contact" className="navStamp">
+                  <span>{t.nav.contact}</span>
+                </Link>
               </li>
             </ul>
             <div className="sideSocial">
               <a href={profile.github} target="_blank" rel="noreferrer" title="GitHub">
                 <GithubIcon />
               </a>
-              <button type="button" className="langToggle" onClick={toggle} aria-label="Switch language">
-                {t.nav.toggle}
-              </button>
+              <label className="langSwitch" aria-label="Switch language">
+                <input type="checkbox" checked={lang === "en"} onChange={toggle} />
+                <span>中</span>
+                <span>EN</span>
+              </label>
             </div>
           </nav>
           <footer className="sideFooter">

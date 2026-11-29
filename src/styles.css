@@ -212,23 +212,171 @@ main {
   font-weight: 700;
 }
 
-.sideNav ul a {
-  display: flex;
-  justify-content: center;
-  width: 36px;
-  white-space: nowrap;
-}
-
-html[lang="en"] .sideNav ul a {
-  justify-content: flex-start;
-  width: auto;
-  padding-left: 4px;
-}
-
 .sideNav ul a:hover {
   color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
+}
+
+/* From Uiverse.io by Cevorob - https://uiverse.io/Cevorob/serious-shrimp-82
+   MIT License, Copyright (c) Cevorob */
+.navStamp {
+  position: relative;
+  display: inline-block;
+  height: 34px;
+  line-height: 30px;
+  padding: 0 14px;
+  margin-left: 4px;
+  border: 2px solid var(--primary);
+  background: var(--background);
+  user-select: none;
+  white-space: nowrap;
+  transition: all 0.05s linear;
+  font-family: var(--ui);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.navStamp:before,
+.navStamp:after {
+  content: "";
+  position: absolute;
+  background: var(--background);
+  transition: all 0.2s linear;
+}
+
+.navStamp:before {
+  width: calc(100% + 6px);
+  height: calc(100% - 16px);
+  top: 8px;
+  left: -3px;
+}
+
+.navStamp:after {
+  width: calc(100% - 16px);
+  height: calc(100% + 6px);
+  top: -3px;
+  left: 8px;
+}
+
+.navStamp:hover {
+  cursor: crosshair;
+}
+
+.navStamp:active {
+  transform: scale(0.95);
+}
+
+.navStamp:hover:before {
+  height: calc(100% - 32px);
+  top: 16px;
+}
+
+.navStamp:hover:after {
+  width: calc(100% - 32px);
+  left: 16px;
+}
+
+.navStamp span {
+  position: relative;
+  z-index: 3;
+}
+
+/* From Uiverse.io by cbolson - https://uiverse.io/cbolson/slippery-treefrog-30
+   MIT License, Copyright (c) Chris Bolson */
+.langSwitch {
+  --switchPadding: 3px;
+  --labelPadding: 0.3rem 0.8rem;
+  --switchEasing: cubic-bezier(0.47, 1.64, 0.41, 0.8);
+  width: fit-content;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  position: relative;
+  isolation: isolate;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--ui);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.langSwitch input[type="checkbox"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}
+
+.langSwitch > span {
+  display: grid;
+  place-content: center;
+  transition: opacity 300ms ease-in-out 150ms;
+  padding: var(--labelPadding);
+  color: var(--text);
+}
+
+.langSwitch::before,
+.langSwitch::after {
+  content: "";
+  position: absolute;
+  border-radius: inherit;
+  transition: inset 150ms ease-in-out;
+}
+
+.langSwitch::before {
+  background-color: var(--primary);
+  inset: var(--switchPadding) 50% var(--switchPadding) var(--switchPadding);
+  transition:
+    inset 500ms var(--switchEasing),
+    background-color 500ms ease-in-out;
+  z-index: -1;
+}
+
+.langSwitch::after {
+  background-color: var(--border);
+  inset: 0;
+  z-index: -2;
+}
+
+.langSwitch:focus-within::after {
+  inset: -0.25rem;
+}
+
+.langSwitch:has(input:checked):hover > span:first-of-type,
+.langSwitch:has(input:not(:checked)):hover > span:last-of-type {
+  opacity: 1;
+  transition-delay: 0ms;
+  transition-duration: 100ms;
+}
+
+.langSwitch:has(input:checked):hover::before {
+  inset: var(--switchPadding) var(--switchPadding) var(--switchPadding) 45%;
+}
+
+.langSwitch:has(input:not(:checked)):hover::before {
+  inset: var(--switchPadding) 45% var(--switchPadding) var(--switchPadding);
+}
+
+.langSwitch:has(input:checked)::before {
+  inset: var(--switchPadding) var(--switchPadding) var(--switchPadding) 50%;
+}
+
+.langSwitch > span:last-of-type,
+.langSwitch > input:checked + span:first-of-type {
+  opacity: 0.75;
+}
+
+.langSwitch > input:checked ~ span:last-of-type {
+  opacity: 1;
+}
+
+.langSwitch > input:not(:checked) + span:first-of-type,
+.langSwitch > input:checked ~ span:last-of-type {
+  color: var(--background);
 }
 
 .sideSocial {
@@ -245,23 +393,6 @@ html[lang="en"] .sideNav ul a {
 
 .sideSocial a:hover {
   color: var(--primary);
-}
-
-.langToggle {
-  border: none;
-  background: none;
-  padding: 0;
-  font-family: var(--ui);
-  font-size: 13px;
-  font-weight: 700;
-  color: var(--textDim);
-  cursor: pointer;
-}
-
-.langToggle:hover {
-  color: var(--primary);
-  text-decoration: underline;
-  text-underline-offset: 4px;
 }
 
 /* ===== articles ===== */
@@ -516,6 +647,10 @@ html[data-mobile="true"] {
   .sideNav ul a {
     width: auto;
     padding-left: 0;
+  }
+
+  .navStamp {
+    margin-left: 0;
   }
 
   main {
