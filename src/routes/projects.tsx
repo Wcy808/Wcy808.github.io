@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { projects, ui, type Lang } from "../content";
 import { useLang } from "../langContext";
 import { GithubIcon, SideShell } from "../sideShell";
-import { TypingAnimation } from "../typingAnimation";
+import { TextAnimate } from "../textAnimate";
 
 export const Route = createFileRoute("/projects")({
   component: ProjectsPage,
@@ -30,24 +30,16 @@ function ProjectArticle({ project, lang }: { project: (typeof projects)[number];
     <article className="article">
       <h3 className="postTitle">
         <a href={project.github} target="_blank" rel="noreferrer">
-          <TypingAnimation as="span">{c.name}</TypingAnimation>
+          <TextAnimate as="span">{c.name}</TextAnimate>
         </a>
       </h3>
       <div className="meta">
-        <TypingAnimation as="span" showCursor={false}>
-          {c.tagline}
-        </TypingAnimation>
-        {project.stars && (
-          <TypingAnimation as="span" showCursor={false}>{`★ ${project.stars}`}</TypingAnimation>
-        )}
-        <TypingAnimation as="span" showCursor={false}>
-          {project.tags.join(" / ")}
-        </TypingAnimation>
+        <TextAnimate as="span">{c.tagline}</TextAnimate>
+        {project.stars && <TextAnimate as="span">{`★ ${project.stars}`}</TextAnimate>}
+        <TextAnimate as="span">{project.tags.join(" / ")}</TextAnimate>
       </div>
       <div className="prose">
-        <TypingAnimation as="p" showCursor={false}>
-          {c.desc}
-        </TypingAnimation>
+        <TextAnimate as="p">{c.desc}</TextAnimate>
         {"pipeline" in c && (
           <p className="pipeline">
             {c.pipeline.map((step, i) => (
@@ -60,9 +52,9 @@ function ProjectArticle({ project, lang }: { project: (typeof projects)[number];
         )}
         <ul>
           {c.highlights.map((h) => (
-            <TypingAnimation as="li" key={h} showCursor={false}>
+            <TextAnimate as="li" key={h}>
               {h}
-            </TypingAnimation>
+            </TextAnimate>
           ))}
         </ul>
       </div>
@@ -85,13 +77,13 @@ function SectionHead({ index, title, sub }: { index: string; title: string; sub?
   return (
     <div className="sectionHead">
       <span className="sectionIndex">{index}</span>
-      <TypingAnimation as="h2" className="sectionTitle">
+      <TextAnimate as="h2" className="sectionTitle">
         {title}
-      </TypingAnimation>
+      </TextAnimate>
       {sub && (
-        <TypingAnimation as="p" className="sectionSub" showCursor={false}>
+        <TextAnimate as="p" className="sectionSub">
           {sub}
-        </TypingAnimation>
+        </TextAnimate>
       )}
     </div>
   );

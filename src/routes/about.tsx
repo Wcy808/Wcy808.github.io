@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ui } from "../content";
 import { useLang } from "../langContext";
 import { SideShell } from "../sideShell";
-import { TypingAnimation } from "../typingAnimation";
+import { TextAnimate } from "../textAnimate";
 
 export const Route = createFileRoute("/about")({
   component: About,
@@ -15,27 +15,21 @@ function About() {
   return (
     <SideShell>
       <article className="article">
-        <TypingAnimation as="h2" className="postTitle heroName">
+        <TextAnimate as="h2" className="postTitle heroName">
           {t.sections.about}
-        </TypingAnimation>
+        </TextAnimate>
         <div className="meta">
-          <TypingAnimation as="span" showCursor={false}>
-            {t.hero.role}
-          </TypingAnimation>
+          <TextAnimate as="span">{t.hero.role}</TextAnimate>
         </div>
         <div className="prose">
-          <TypingAnimation as="p" showCursor={false}>
-            {t.about.p1}
-          </TypingAnimation>
-          <TypingAnimation as="p" showCursor={false}>
-            {t.about.p2}
-          </TypingAnimation>
+          <TextAnimate as="p">{t.about.p1}</TextAnimate>
+          <TextAnimate as="p">{t.about.p2}</TextAnimate>
           {t.skillGroups.map((g) => (
             <div className="skillGroup" key={g.label}>
               <span className="skillLabel">{g.label}</span>
-              <TypingAnimation as="span" className="skillItems" showCursor={false}>
+              <TextAnimate as="span" className="skillItems">
                 {g.items.join(" / ")}
-              </TypingAnimation>
+              </TextAnimate>
             </div>
           ))}
         </div>

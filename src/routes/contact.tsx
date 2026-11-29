@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { profile, ui } from "../content";
 import { useLang } from "../langContext";
 import { GithubIcon, SideShell } from "../sideShell";
-import { TypingAnimation } from "../typingAnimation";
+import { TextAnimate } from "../textAnimate";
 
 export const Route = createFileRoute("/contact")({
   component: Contact,
@@ -15,13 +15,11 @@ function Contact() {
   return (
     <SideShell>
       <article className="article">
-        <TypingAnimation as="h2" className="postTitle heroName">
+        <TextAnimate as="h2" className="postTitle heroName">
           {t.sections.contact}
-        </TypingAnimation>
+        </TextAnimate>
         <div className="prose">
-          <TypingAnimation as="p" showCursor={false}>
-            {t.contact.text}
-          </TypingAnimation>
+          <TextAnimate as="p">{t.contact.text}</TextAnimate>
         </div>
         <div className="articleLinks">
           <a href={profile.github} target="_blank" rel="noreferrer">
