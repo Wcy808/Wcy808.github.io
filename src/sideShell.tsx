@@ -123,10 +123,10 @@ export function SideShell({ children }: { children: ReactNode }) {
             <a href={profile.github} target="_blank" rel="noreferrer" title="GitHub">
               <GithubIcon />
             </a>
-            <a href="#" title="X" aria-label="X">
+            <a href="https://x.com/Wcy040808" target="_blank" rel="noreferrer" title="X" aria-label="X">
               <XIcon />
             </a>
-            <a href="#" title="Instagram" aria-label="Instagram">
+            <a href="https://www.instagram.com/wcy040808/" target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram">
               <InstagramIcon />
             </a>
           </div>
