@@ -60,6 +60,14 @@ export function SideShell({ children }: { children: ReactNode }) {
       const baseRel = (side.getBoundingClientRect().left - origin) / s - cur;
       const targetX = Math.round((baseRel + 1) / 36) * 36 - 1;
       side.style.marginLeft = `${targetX - baseRel}px`;
+      // snap the footer dashed rule onto a horizontal grid line
+      const footer = document.querySelector<HTMLElement>(".siteFooter");
+      if (footer) {
+        const fy = (footer.getBoundingClientRect().top + window.scrollY) / s;
+        const fTarget = Math.round((fy + 1) / 36) * 36 - 1;
+        const fStyle = getComputedStyle(footer);
+        footer.style.marginTop = `${parseFloat(fStyle.marginTop) + fTarget - fy}px`;
+      }
     };
     align();
     window.addEventListener("resize", align);
@@ -98,6 +106,11 @@ export function SideShell({ children }: { children: ReactNode }) {
           <nav className="sideNav">
             <ul>
               <li>
+                <Link to="/" className="navStamp">
+                  <span>{t.nav.home}</span>
+                </Link>
+              </li>
+              <li>
                 <Link to="/projects" className="navStamp">
                   <span>{t.nav.projects}</span>
                 </Link>
@@ -134,7 +147,6 @@ export function SideShell({ children }: { children: ReactNode }) {
       </header>
 
       <main id="top">{children}</main>
-      </div>
       <footer className="siteFooter">
         <p>
           © 2026 {profile.name} · {t.footer.theme}
@@ -146,6 +158,7 @@ export function SideShell({ children }: { children: ReactNode }) {
           </a>
         </p>
       </footer>
+      </div>
     </div>
   );
 }

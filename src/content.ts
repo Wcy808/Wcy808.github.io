@@ -71,7 +71,7 @@ export const projects = [
 
 export const ui = {
   zh: {
-    nav: { projects: "项目", about: "关于", contact: "联系", toggle: "EN" },
+    nav: { home: "主页", projects: "项目", about: "关于", contact: "联系", toggle: "EN" },
     hero: {
       role: "AI 应用开发者 · 开源爱好者",
       tagline: "把 AI 装进创作工具与自动化流水线",
@@ -108,7 +108,7 @@ export const ui = {
     },
   },
   en: {
-    nav: { projects: "Projects", about: "About", contact: "Contact", toggle: "中" },
+    nav: { home: "Home", projects: "Projects", about: "About", contact: "Contact", toggle: "中" },
     hero: {
       role: "AI App Developer · Open-source Enthusiast",
       tagline: "Building AI into creative tools and automation pipelines",
