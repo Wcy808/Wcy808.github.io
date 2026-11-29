@@ -63,6 +63,8 @@ body:has(.cursor-grid[data-ready]) {
 .siteRoot {
   position: relative;
   min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   zoom: var(--s, 1);
 }
 
@@ -87,6 +89,7 @@ a {
 .page {
   position: relative;
   z-index: 1;
+  flex: 1;
   max-width: 1200px;
   min-height: 100vh;
   margin: 0 auto;
@@ -132,23 +135,32 @@ main {
   gap: 22px;
 }
 
-.sideFooter {
+.siteFooter {
+  position: relative;
+  z-index: 1;
   display: flex;
   flex-direction: column;
-  gap: 2px;
-  padding-left: 4px;
+  gap: 4px;
+  margin: 40px 32px 0;
+  padding: 24px 0 32px;
+  border-top: 1px dashed var(--border);
+  text-align: center;
   font-family: var(--ui);
   font-size: 12px;
   line-height: 1.6;
-  color: var(--textDim);
+  color: var(--textFaint);
 }
 
-.sideFooter p {
+.siteFooter p {
   margin: 0;
 }
 
-.sideFooter a:hover {
+.siteFooter a {
   color: var(--primary);
+  font-weight: 500;
+}
+
+.siteFooter a:hover {
   text-decoration: underline;
 }
 
@@ -224,7 +236,7 @@ main {
   height: 34px;
   line-height: 30px;
   padding: 0 14px;
-  margin-left: 4px;
+  margin-left: 0;
   border: 2px solid var(--primary);
   background: var(--background);
   user-select: none;
@@ -272,6 +284,16 @@ main {
 }
 
 .navStamp:hover:after {
+  width: calc(100% - 32px);
+  left: 16px;
+}
+
+.navStamp[data-status="active"]:before {
+  height: calc(100% - 32px);
+  top: 16px;
+}
+
+.navStamp[data-status="active"]:after {
   width: calc(100% - 32px);
   left: 16px;
 }
@@ -383,7 +405,7 @@ main {
   display: flex;
   align-items: center;
   gap: 12px;
-  padding-left: 4px;
+  padding-left: 0;
 }
 
 .sideSocial a {
@@ -663,14 +685,17 @@ html[data-mobile="true"] {
     padding-left: 0;
   }
 
-  .sideSocial,
-  .sideFooter {
+  .langSwitch {
+    align-self: center;
+  }
+
+  .sideSocial {
+    justify-content: center;
     padding-left: 0;
   }
 
-  .sideFooter {
-    align-items: center;
-    text-align: center;
+  .siteFooter {
+    margin: 24px 16px 0;
   }
 }
 
