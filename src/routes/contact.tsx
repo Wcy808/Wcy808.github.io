@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { profile, ui } from "../content";
 import { useLang } from "../langContext";
 import { GithubIcon, SideShell } from "../sideShell";
+import { TextAnimate } from "../textAnimate";
 
 export const Route = createFileRoute("/contact")({
   component: Contact,
@@ -14,9 +15,11 @@ function Contact() {
   return (
     <SideShell>
       <article className="article">
-        <h2 className="postTitle heroName">{t.sections.contact}</h2>
+        <TextAnimate as="h2" className="postTitle heroName">
+          {t.sections.contact}
+        </TextAnimate>
         <div className="prose">
-          <p>{t.contact.text}</p>
+          <TextAnimate as="p">{t.contact.text}</TextAnimate>
         </div>
         <div className="articleLinks">
           <a href={profile.github} target="_blank" rel="noreferrer">

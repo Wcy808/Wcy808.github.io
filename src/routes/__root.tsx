@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { Outlet, createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { MotionConfig } from "motion/react";
 import { LangProvider } from "../langContext";
 import "../styles.css";
 
@@ -24,9 +25,11 @@ export const Route = createRootRoute({
 function RootComponent() {
   return (
     <RootDocument>
-      <LangProvider>
-        <Outlet />
-      </LangProvider>
+      <MotionConfig reducedMotion="user">
+        <LangProvider>
+          <Outlet />
+        </LangProvider>
+      </MotionConfig>
     </RootDocument>
   );
 }

@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { ui } from "../content";
 import { useLang } from "../langContext";
 import { SideShell } from "../sideShell";
+import { TextAnimate } from "../textAnimate";
 
 export const Route = createFileRoute("/about")({
   component: About,
@@ -14,17 +15,21 @@ function About() {
   return (
     <SideShell>
       <article className="article">
-        <h2 className="postTitle heroName">{t.sections.about}</h2>
+        <TextAnimate as="h2" className="postTitle heroName">
+          {t.sections.about}
+        </TextAnimate>
         <div className="meta">
           <span>{t.hero.role}</span>
         </div>
         <div className="prose">
-          <p>{t.about.p1}</p>
-          <p>{t.about.p2}</p>
+          <TextAnimate as="p">{t.about.p1}</TextAnimate>
+          <TextAnimate as="p">{t.about.p2}</TextAnimate>
           {t.skillGroups.map((g) => (
             <div className="skillGroup" key={g.label}>
               <span className="skillLabel">{g.label}</span>
-              <span className="skillItems">{g.items.join(" / ")}</span>
+              <TextAnimate as="span" className="skillItems">
+                {g.items.join(" / ")}
+              </TextAnimate>
             </div>
           ))}
         </div>
