@@ -82,9 +82,7 @@ export function SideShell({ children }: { children: ReactNode }) {
           <nav className="sideNav">
             <ul>
               <li>
-                <Link to="/" hash="projects">
-                  {t.nav.projects}
-                </Link>
+                <Link to="/projects">{t.nav.projects}</Link>
               </li>
               <li>
                 <Link to="/about">{t.nav.about}</Link>

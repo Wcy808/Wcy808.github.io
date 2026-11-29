@@ -52,13 +52,13 @@ const TextAnimate = memo(function TextAnimate({
   className,
   segmentClassName,
   delay = 0,
-  duration = 0.45,
+  duration = 0.35,
   once = true,
   as: Component = "p",
 }: TextAnimateProps) {
   const text = typeof children === "string" ? children : "";
   const segments = splitText(text, by);
-  const stagger = by === "character" ? 0.02 : 0.08;
+  const stagger = by === "character" ? 0.014 : 0.06;
 
   return (
     <Component className={className}>

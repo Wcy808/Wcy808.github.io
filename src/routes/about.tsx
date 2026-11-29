@@ -19,7 +19,7 @@ function About() {
           {t.sections.about}
         </TextAnimate>
         <div className="meta">
-          <span>{t.hero.role}</span>
+          <TextAnimate as="span">{t.hero.role}</TextAnimate>
         </div>
         <div className="prose">
           <TextAnimate as="p">{t.about.p1}</TextAnimate>
