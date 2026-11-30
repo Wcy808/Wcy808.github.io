@@ -745,7 +745,7 @@ html[data-mobile="true"] {
     display: inline-flex;
   }
 
-  /* full-screen overlay menu, themed with --primary */
+  /* full-screen overlay menu on a plain sheet */
   .sideBottom {
     position: fixed;
     inset: 0;
@@ -757,8 +757,8 @@ html[data-mobile="true"] {
     justify-content: flex-start;
     gap: 32px;
     padding: 76px 28px calc(28px + env(safe-area-inset-bottom, 0px));
-    background: var(--primary);
-    color: var(--background);
+    background: var(--background);
+    color: var(--text);
     visibility: hidden;
     opacity: 0;
     transition: opacity 0.25s ease, visibility 0.25s ease;
@@ -772,7 +772,11 @@ html[data-mobile="true"] {
 
   .menuClose {
     display: inline-flex;
-    color: var(--background);
+    color: var(--text);
+  }
+
+  .menuClose:hover {
+    color: var(--primary);
   }
 
   .sideNav ul {
@@ -801,13 +805,13 @@ html[data-mobile="true"] {
   }
 
   .navStamp[data-status="active"] {
+    color: var(--primary);
     text-decoration: underline;
     text-underline-offset: 8px;
   }
 
-  /* keep menu links readable on the primary overlay (base hover turns them primary) */
+  /* underline on hover; color comes from the base rule (primary on white) */
   .sideNav ul a:hover {
-    color: var(--background);
     text-decoration: underline;
     text-underline-offset: 8px;
   }
@@ -819,31 +823,7 @@ html[data-mobile="true"] {
     width: 100%;
     margin-top: auto;
     padding-top: 24px;
-    border-top: 1px dashed color-mix(in srgb, var(--background) 40%, transparent);
-  }
-
-  /* lang switch recolored for the primary-colored overlay */
-  .sideBottom .langSwitch::before {
-    background-color: var(--background);
-  }
-
-  .sideBottom .langSwitch::after {
-    background-color: color-mix(in srgb, var(--background) 22%, transparent);
-  }
-
-  .sideBottom .langSwitch > input:not(:checked) + span:first-of-type,
-  .sideBottom .langSwitch > input:checked ~ span:last-of-type {
-    color: var(--primary);
-    opacity: 1;
-  }
-
-  .sideBottom .langSwitch > input:not(:checked) ~ span:last-of-type,
-  .sideBottom .langSwitch > input:checked + span:first-of-type {
-    color: var(--background);
-  }
-
-  .sideBottom .sideSocial a {
-    color: var(--background);
+    border-top: 1px dashed color-mix(in srgb, var(--textFaint) 60%, var(--border));
   }
 
   .footerExtras {
