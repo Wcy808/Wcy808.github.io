@@ -680,6 +680,11 @@ main {
   display: contents;
 }
 
+/* interactive grid inside the mobile menu sheet (hidden on desktop) */
+.menuGrid {
+  display: none;
+}
+
 .footerExtras {
   display: none;
 }
@@ -787,6 +792,24 @@ html[data-mobile="true"] {
 
   .menuClose:hover {
     color: var(--primary);
+  }
+
+  /* the sheet gets the same interactive cursor grid as the page background */
+  .menuGrid {
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+  }
+
+  .sideBottom > *:not(.menuGrid):not(.menuClose) {
+    position: relative;
+    z-index: 1;
+  }
+
+  .sideBottom:has(.menuGrid[data-ready]) {
+    background-image: none;
   }
 
   .sideNav ul {

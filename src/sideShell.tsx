@@ -135,6 +135,22 @@ export function SideShell({ children }: { children: ReactNode }) {
           </button>
         </div>
         <div className="sideBottom">
+          <CursorGrid
+            className="menuGrid"
+            cellSize={36}
+            color={ink}
+            gridColor={ink}
+            highlight="area"
+            gridStyle="lines"
+            radius={140}
+            holdTime={400}
+            fadeDuration={800}
+            fillOpacity={0.06}
+            gridOpacity={0.08}
+            maxOpacity={0.4}
+            spotlight={0.3}
+            clickPulse
+          />
           <button className="menuClose" aria-label="Close" ref={closeRef} onClick={() => setMenuOpen(false)}>
             <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
               <path d="M4 4l16 16M20 4L4 20" />
