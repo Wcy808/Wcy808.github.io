@@ -57,6 +57,8 @@ export function SideShell({ children }: { children: ReactNode }) {
       const mainTop = (main.getBoundingClientRect().top + window.scrollY) / s;
       main.querySelectorAll<HTMLElement>(".sectionHead, .article").forEach((el) => {
         const isHead = el.classList.contains("sectionHead");
+        // heads without a rule (page-opening ones) have no line to snap
+        if (isHead && getComputedStyle(el).borderTopWidth === "0px") return;
         const lineY = mainTop + el.offsetTop + (isHead ? 0 : el.offsetHeight);
         const target = isHead
           ? Math.round((lineY + 1) / 36) * 36 - 1

@@ -581,6 +581,14 @@ main {
   scroll-margin-top: 24px;
 }
 
+/* a section head that opens the page needs no rule: keep its text at the
+   same top position as the first text on other pages */
+.sectionHead:first-child {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+
 .sectionIndex {
   font-family: var(--ui);
   font-size: 12px;
@@ -793,6 +801,13 @@ html[data-mobile="true"] {
   }
 
   .navStamp[data-status="active"] {
+    text-decoration: underline;
+    text-underline-offset: 8px;
+  }
+
+  /* keep menu links readable on the primary overlay (base hover turns them primary) */
+  .sideNav ul a:hover {
+    color: var(--background);
     text-decoration: underline;
     text-underline-offset: 8px;
   }
