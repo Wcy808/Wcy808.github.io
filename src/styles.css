@@ -762,7 +762,12 @@ html[data-mobile="true"] {
     justify-content: flex-start;
     gap: 32px;
     padding: 76px 28px calc(28px + env(safe-area-inset-bottom, 0px));
-    background: var(--background);
+    background-color: var(--background);
+    /* same 36px paper grid as the site background */
+    background-image:
+      linear-gradient(to right, var(--shadow) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--shadow) 1px, transparent 1px);
+    background-size: 36px 36px;
     color: var(--text);
     visibility: hidden;
     opacity: 0;
@@ -785,12 +790,8 @@ html[data-mobile="true"] {
   }
 
   .sideNav ul {
-    gap: 0;
+    gap: 16px;
     width: 100%;
-  }
-
-  .sideNav ul li + li {
-    border-top: 1px solid var(--border);
   }
 
   /* staggered entrance when the sheet opens */
@@ -824,8 +825,8 @@ html[data-mobile="true"] {
     width: 100%;
     height: auto;
     line-height: 1.25;
-    padding: 16px 0;
-    border: none;
+    padding: 12px 16px;
+    border: 2px solid var(--primary);
     background: none;
     font-family: var(--serif);
     font-size: 30px;
@@ -836,11 +837,6 @@ html[data-mobile="true"] {
 
   .navStamp:hover {
     transform: translateX(6px);
-  }
-
-  .navStamp:before,
-  .navStamp:after {
-    content: none;
   }
 
   .navStamp:active {
