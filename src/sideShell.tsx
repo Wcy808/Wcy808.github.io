@@ -8,6 +8,7 @@ export function SideShell({ children }: { children: ReactNode }) {
   const { lang, toggle } = useLang();
   const t = ui[lang];
   const [dark, setDark] = useState(false);
+  const [gridPhase, setGridPhase] = useState(0);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -47,19 +48,12 @@ export function SideShell({ children }: { children: ReactNode }) {
         if (isHead) el.style.marginTop = `${parseFloat(style.marginTop) + target - lineY}px`;
         else el.style.paddingBottom = `${parseFloat(style.paddingBottom) + target - lineY}px`;
       });
-      // snap the side column (and the title's vertical rule) onto a vertical grid line
-      const side = document.querySelector<HTMLElement>(".side");
+      // phase-shift the background grid with the centered page box: the side
+      // column sits 900px (25 cells) from the box edge, so it stays on a line
       const page = document.querySelector<HTMLElement>(".page");
-      if (!side || !page) return;
-      if (document.documentElement.dataset.mobile === "true") {
-        side.style.marginLeft = "0px";
-        return;
-      }
-      const cur = parseFloat(getComputedStyle(side).marginLeft);
-      const origin = document.querySelector(".cursor-grid")?.getBoundingClientRect().left ?? 0;
-      const baseRel = (side.getBoundingClientRect().left - origin) / s - cur;
-      const targetX = Math.round((baseRel + 1) / 36) * 36 - 1;
-      side.style.marginLeft = `${targetX - baseRel}px`;
+      if (!page) return;
+      const pageLeft = page.getBoundingClientRect().left / s;
+      setGridPhase(((pageLeft % 36) + 36) % 36);
       // snap the footer dashed rule onto a horizontal grid line
       const footer = document.querySelector<HTMLElement>(".siteFooter");
       if (footer) {
@@ -81,6 +75,7 @@ export function SideShell({ children }: { children: ReactNode }) {
       <CursorGrid
         className="bgCursorGrid"
         cellSize={36}
+        offsetX={gridPhase}
         color={ink}
         gridColor={ink}
         highlight="area"

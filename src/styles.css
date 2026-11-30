@@ -90,15 +90,19 @@ a {
   position: relative;
   z-index: 1;
   flex: 1;
-  width: 100%;
+  /* hug the visual block (main + gap + side content) so auto margins
+     leave equal whitespace on both sides of the screen */
+  width: fit-content;
   max-width: 1200px;
   min-height: 100vh;
   margin: 0 auto;
   padding: 0 20px;
   display: grid;
-  grid-template-columns: 3fr 1fr;
+  /* main keeps its 1200px-design width; side hugs its content (no dead space) */
+  grid-template-columns: 834px max-content;
   grid-template-rows: 1fr auto;
-  gap: 0 48px;
+  /* 20 + 834 + 46 = 900 = 25 * 36px cells: side column lands on a grid line */
+  gap: 0 46px;
 }
 
 main {
@@ -625,6 +629,7 @@ html[data-mobile="true"] {
   .page {
     display: flex;
     flex-direction: column;
+    width: 100%;
     gap: 0;
     height: auto;
     padding: 0 16px;

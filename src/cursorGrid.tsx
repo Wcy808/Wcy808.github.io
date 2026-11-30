@@ -204,6 +204,7 @@ const hexToRgb = hex => {
 
 const CursorGrid = ({
   cellSize = 60,
+  offsetX = 0,
   color,
   gridColor,
   radius = 140,
@@ -236,6 +237,7 @@ const CursorGrid = ({
   const ink = lightMode ? '#18181b' : '#ffffff';
   const settings = {
     cellSize: Math.max(8, cellSize),
+    offsetX: offsetX || 0,
     color: color || ink,
     gridColor: gridColor || ink,
     radius: Math.max(1, radius),
@@ -317,8 +319,8 @@ const CursorGrid = ({
       const resized = cols !== grid.cols || rows !== grid.rows || size !== view.cellSize;
       grid.cols = cols;
       grid.rows = rows;
-      // ACT: anchor grid to container origin so content rules can snap onto grid lines
-      grid.offX = 0;
+      // ACT: anchor grid to the given phase offset so content rules can snap onto grid lines
+      grid.offX = s.offsetX || 0;
       grid.offY = 0;
       view.cellSize = size;
       if (resized) {
@@ -561,6 +563,7 @@ const CursorGrid = ({
     wakeRef.current = () => {
       const s = settingsRef.current;
       if (s.cellSize !== view.cellSize) rebuild();
+      grid.offX = s.offsetX || 0;
       dirty = true;
       draw();
       wake();
