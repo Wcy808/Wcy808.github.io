@@ -3,3 +3,9 @@ dist
 .output
 .tanstack
 *.local
+# local-only mobile preview harness
+preview-mobile.html
+preview-refs.html
+preview-refs2.html
+preview-refs3.html
+preview-refs4.html

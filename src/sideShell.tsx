@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { profile, ui } from "./content";
 import { useLang } from "./langContext";
@@ -9,6 +9,22 @@ export function SideShell({ children }: { children: ReactNode }) {
   const t = ui[lang];
   const [dark, setDark] = useState(false);
   const [gridPhase, setGridPhase] = useState(0);
+  // mobile nav variant: ?mnav=drawer previews the hamburger drawer, default is the sticky bar
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    document.documentElement.dataset.menu = menuOpen ? "open" : "closed";
+    document.body.style.overflow = menuOpen ? "hidden" : "";
+    if (!menuOpen) return;
+    closeRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-color-scheme: dark)");
@@ -23,6 +39,7 @@ export function SideShell({ children }: { children: ReactNode }) {
     const setScale = () => {
       const mobile = window.innerWidth < 768;
       document.documentElement.dataset.mobile = mobile ? "true" : "false";
+      if (!mobile) setMenuOpen(false);
       const s = mobile ? 1 : Math.min(1, window.innerWidth / 1240);
       document.documentElement.style.setProperty("--s", String(s));
     };
@@ -91,15 +108,37 @@ export function SideShell({ children }: { children: ReactNode }) {
       />
       <div className="page">
       <header className="side">
-        <Link className="sideTitle" to="/">
+        <Link className="sideTitle" to="/" onClick={() => setDrawerOpen(false)}>
           <span className="sideTitleGroup">
             <span className="sideSub">{profile.name}</span>
             <h1>{lang === "zh" ? "个人作品集" : "Portfolio"}</h1>
           </span>
         </Link>
+        <div className="sideBarActions">
+          <label className="langSwitch langSwitchBar" aria-label="Switch language">
+            <input type="checkbox" checked={lang === "en"} onChange={toggle} />
+            <span>中</span>
+            <span>EN</span>
+          </label>
+          <button
+            className="menuBtn"
+            aria-label="Menu"
+            aria-expanded={menuOpen}
+            onClick={() => setMenuOpen(o => !o)}
+          >
+            <span />
+            <span />
+            <span />
+          </button>
+        </div>
         <div className="sideBottom">
+          <button className="menuClose" aria-label="Close" ref={closeRef} onClick={() => setMenuOpen(false)}>
+            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
+              <path d="M4 4l16 16M20 4L4 20" />
+            </svg>
+          </button>
           <nav className="sideNav">
-            <ul>
+            <ul onClick={() => setMenuOpen(false)}>
               <li>
                 <Link to="/" className="navStamp">
                   <span>{t.nav.home}</span>
@@ -122,21 +161,23 @@ export function SideShell({ children }: { children: ReactNode }) {
               </li>
             </ul>
           </nav>
-          <label className="langSwitch" aria-label="Switch language">
-            <input type="checkbox" checked={lang === "en"} onChange={toggle} />
-            <span>中</span>
-            <span>EN</span>
-          </label>
-          <div className="sideSocial">
-            <a href={profile.github} target="_blank" rel="noreferrer" title="GitHub">
-              <GithubIcon />
-            </a>
-            <a href="https://x.com/Wcy040808" target="_blank" rel="noreferrer" title="X" aria-label="X">
-              <XIcon />
-            </a>
-            <a href="https://www.instagram.com/wcy040808/" target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram">
-              <InstagramIcon />
-            </a>
+          <div className="menuFoot">
+            <label className="langSwitch" aria-label="Switch language">
+              <input type="checkbox" checked={lang === "en"} onChange={toggle} />
+              <span>中</span>
+              <span>EN</span>
+            </label>
+            <div className="sideSocial">
+              <a href={profile.github} target="_blank" rel="noreferrer" title="GitHub">
+                <GithubIcon />
+              </a>
+              <a href="https://x.com/Wcy040808" target="_blank" rel="noreferrer" title="X" aria-label="X">
+                <XIcon />
+              </a>
+              <a href="https://www.instagram.com/wcy040808/" target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram">
+                <InstagramIcon />
+              </a>
+            </div>
           </div>
         </div>
       </header>
@@ -152,6 +193,19 @@ export function SideShell({ children }: { children: ReactNode }) {
             {t.footer.source}
           </a>
         </p>
+        <div className="footerExtras">
+          <div className="sideSocial">
+            <a href={profile.github} target="_blank" rel="noreferrer" title="GitHub">
+              <GithubIcon />
+            </a>
+            <a href="https://x.com/Wcy040808" target="_blank" rel="noreferrer" title="X" aria-label="X">
+              <XIcon />
+            </a>
+            <a href="https://www.instagram.com/wcy040808/" target="_blank" rel="noreferrer" title="Instagram" aria-label="Instagram">
+              <InstagramIcon />
+            </a>
+          </div>
+        </div>
       </footer>
       </div>
     </div>
