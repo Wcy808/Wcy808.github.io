@@ -7,6 +7,7 @@ import CursorGrid from "./cursorGrid";
 export function SideShell({ children }: { children: ReactNode }) {
   const { lang, toggle } = useLang();
   const t = ui[lang];
+  const t2 = ui[lang === "zh" ? "en" : "zh"];
   const [dark, setDark] = useState(false);
   const [gridPhase, setGridPhase] = useState(0);
   // mobile nav variant: ?mnav=drawer previews the hamburger drawer, default is the sticky bar
@@ -143,22 +144,30 @@ export function SideShell({ children }: { children: ReactNode }) {
             <ul onClick={() => setMenuOpen(false)}>
               <li>
                 <Link to="/" className="navStamp">
-                  <span>{t.nav.home}</span>
+                  <span className="navIndex">01</span>
+                  <span className="navLabel">{t.nav.home}</span>
+                  <span className="navSub">{t2.nav.home}</span>
                 </Link>
               </li>
               <li>
                 <Link to="/projects" className="navStamp">
-                  <span>{t.nav.projects}</span>
+                  <span className="navIndex">02</span>
+                  <span className="navLabel">{t.nav.projects}</span>
+                  <span className="navSub">{t2.nav.projects}</span>
                 </Link>
               </li>
               <li>
                 <Link to="/about" className="navStamp">
-                  <span>{t.nav.about}</span>
+                  <span className="navIndex">03</span>
+                  <span className="navLabel">{t.nav.about}</span>
+                  <span className="navSub">{t2.nav.about}</span>
                 </Link>
               </li>
               <li>
                 <Link to="/contact" className="navStamp">
-                  <span>{t.nav.contact}</span>
+                  <span className="navIndex">04</span>
+                  <span className="navLabel">{t.nav.contact}</span>
+                  <span className="navSub">{t2.nav.contact}</span>
                 </Link>
               </li>
             </ul>

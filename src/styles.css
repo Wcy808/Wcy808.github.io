@@ -651,6 +651,11 @@ main {
   background: currentColor;
 }
 
+.navIndex,
+.navSub {
+  display: none;
+}
+
 .sideBarActions {
   display: contents;
 }
@@ -780,19 +785,57 @@ html[data-mobile="true"] {
   }
 
   .sideNav ul {
-    gap: 22px;
+    gap: 0;
+    width: 100%;
+  }
+
+  .sideNav ul li + li {
+    border-top: 1px solid var(--border);
+  }
+
+  /* staggered entrance when the sheet opens */
+  .sideNav ul li {
+    opacity: 0;
+    transform: translateY(8px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+
+  &[data-menu="open"] .sideNav ul li {
+    opacity: 1;
+    transform: none;
+  }
+
+  &[data-menu="open"] .sideNav ul li:nth-child(2) {
+    transition-delay: 0.05s;
+  }
+
+  &[data-menu="open"] .sideNav ul li:nth-child(3) {
+    transition-delay: 0.1s;
+  }
+
+  &[data-menu="open"] .sideNav ul li:nth-child(4) {
+    transition-delay: 0.15s;
   }
 
   .navStamp {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    width: 100%;
     height: auto;
     line-height: 1.25;
-    padding: 0;
+    padding: 16px 0;
     border: none;
     background: none;
     font-family: var(--serif);
     font-size: 30px;
     font-weight: 800;
     color: inherit;
+    transition: transform 0.2s ease, color 0.2s ease;
+  }
+
+  .navStamp:hover {
+    transform: translateX(6px);
   }
 
   .navStamp:before,
@@ -804,14 +847,37 @@ html[data-mobile="true"] {
     transform: scale(0.97);
   }
 
-  .navStamp[data-status="active"] {
-    color: var(--primary);
-    text-decoration: underline;
-    text-underline-offset: 8px;
+  .navIndex {
+    display: inline-block;
+    width: 2ch;
+    font-family: var(--ui);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--textFaint);
   }
 
-  /* underline on hover; color comes from the base rule (primary on white) */
-  .sideNav ul a:hover {
+  .navSub {
+    display: inline-block;
+    margin-left: auto;
+    font-family: var(--ui);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--textFaint);
+  }
+
+  .sideNav ul a:hover .navIndex,
+  .navStamp[data-status="active"] .navIndex {
+    color: var(--primary);
+  }
+
+  .navStamp[data-status="active"] {
+    color: var(--primary);
+  }
+
+  .sideNav ul a:hover .navLabel,
+  .navStamp[data-status="active"] .navLabel {
     text-decoration: underline;
     text-underline-offset: 8px;
   }
