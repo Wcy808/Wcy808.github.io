@@ -918,8 +918,8 @@ html[data-mobile="true"] {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 14px;
-    margin-top: 14px;
+    gap: 10px;
+    margin-top: 10px;
   }
 
   .footerExtras .sideSocial {
@@ -932,6 +932,7 @@ html[data-mobile="true"] {
   }
 
   .siteFooter {
+    gap: 2px;
     margin: 24px 0 0;
     padding: 24px 16px 32px;
   }

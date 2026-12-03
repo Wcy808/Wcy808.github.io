@@ -77,10 +77,40 @@ export function SideShell({ children }: { children: ReactNode }) {
       // snap the footer dashed rule onto a horizontal grid line
       const footer = document.querySelector<HTMLElement>(".siteFooter");
       if (footer) {
+        const fStyle = getComputedStyle(footer);
         const fy = (footer.getBoundingClientRect().top + window.scrollY) / s;
         const fTarget = Math.round((fy + 1) / 36) * 36 - 1;
-        const fStyle = getComputedStyle(footer);
-        footer.style.marginTop = `${parseFloat(fStyle.marginTop) + fTarget - fy}px`;
+        if (document.documentElement.dataset.mobile === "true") {
+          // the mobile footer is pinned to the viewport bottom: tune its
+          // bottom padding so the rule lands on a line without overflowing
+          const padB = parseFloat(fStyle.paddingBottom);
+          let delta = fy - fTarget;
+          if (padB + delta < 12) delta += 36;
+          footer.style.paddingBottom = `${padB + delta}px`;
+        } else {
+          footer.style.marginTop = `${parseFloat(fStyle.marginTop) + fTarget - fy}px`;
+        }
+      }
+      // menu sheet: snap the stamp column edges and its bottom dashed rule
+      if (document.documentElement.dataset.mobile === "true") {
+        const ul = document.querySelector<HTMLElement>(".sideNav ul");
+        if (ul) {
+          const ur = ul.getBoundingClientRect();
+          const st = getComputedStyle(ul);
+          const tL = Math.round(ur.left / 36) * 36;
+          const tR = Math.ceil(ur.right / 36) * 36;
+          ul.style.marginLeft = `${parseFloat(st.marginLeft) + (tL - ur.left)}px`;
+          ul.style.width = `${tR - tL}px`;
+        }
+        const foot = document.querySelector<HTMLElement>(".menuFoot");
+        if (foot) {
+          const my = foot.getBoundingClientRect().top;
+          const mTarget = Math.round((my + 1) / 36) * 36 - 1;
+          const padT = parseFloat(getComputedStyle(foot).paddingTop);
+          let delta = my - mTarget;
+          if (padT + delta < 12) delta += 36;
+          foot.style.paddingTop = `${padT + delta}px`;
+        }
       }
     };
     align();
@@ -111,7 +141,7 @@ export function SideShell({ children }: { children: ReactNode }) {
       />
       <div className="page">
       <header className="side">
-        <Link className="sideTitle" to="/" onClick={() => setDrawerOpen(false)}>
+        <Link className="sideTitle" to="/" onClick={() => setMenuOpen(false)}>
           <span className="sideTitleGroup">
             <span className="sideSub">{profile.name}</span>
             <h1>{lang === "zh" ? "个人作品集" : "Portfolio"}</h1>
