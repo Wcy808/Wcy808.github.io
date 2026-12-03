@@ -717,7 +717,7 @@ main {
   display: none;
   flex-direction: column;
   justify-content: center;
-  gap: 4px;
+  gap: 5px;
   padding: 9px 8px;
   border: 2px solid var(--primary);
   background: var(--background);
@@ -744,15 +744,16 @@ main {
   display: none;
 }
 
+/* shares the burger's flex slot: when the menu opens the two swap in place,
+   so the close button can never drift out of alignment */
 .menuClose {
   display: none;
-  position: absolute;
-  top: 14px;
-  right: 14px;
+  align-items: center;
+  justify-content: center;
   padding: 8px;
-  border: none;
-  background: none;
-  color: inherit;
+  border: 2px solid var(--primary);
+  background: var(--background);
+  color: var(--primary);
   cursor: pointer;
 }
 
@@ -828,6 +829,9 @@ html[data-mobile="true"] {
     display: flex;
     align-items: center;
     gap: 10px;
+    /* stay above the open sheet so the swap-in-place close button shows */
+    position: relative;
+    z-index: 35;
   }
 
   .langSwitchBar {
@@ -868,15 +872,12 @@ html[data-mobile="true"] {
     opacity: 1;
   }
 
-  .menuClose {
+  &[data-menu="open"] .menuBtn {
+    display: none;
+  }
+
+  &[data-menu="open"] .menuClose {
     display: inline-flex;
-    /* same slot and boxed look as the bar's burger button */
-    top: var(--bar-pad, 16.5px);
-    right: 16px;
-    padding: 7px 8px;
-    border: 2px solid var(--primary);
-    background: var(--background);
-    color: var(--primary);
   }
 
   .menuClose:hover {
@@ -893,7 +894,7 @@ html[data-mobile="true"] {
     pointer-events: none;
   }
 
-  .sideBottom > *:not(.menuGrid):not(.menuClose) {
+  .sideBottom > *:not(.menuGrid) {
     position: relative;
     z-index: 1;
   }

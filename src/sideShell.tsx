@@ -16,7 +16,10 @@ export function SideShell({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     document.documentElement.dataset.menu = menuOpen ? "open" : "closed";
+    // compensate the scrollbar gutter so locking scroll never shifts the bar
+    const gutter = window.innerWidth - document.documentElement.clientWidth;
     document.body.style.overflow = menuOpen ? "hidden" : "";
+    document.body.style.paddingRight = menuOpen && gutter > 0 ? `${gutter}px` : "";
     if (!menuOpen) return;
     closeRef.current?.focus();
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
@@ -24,6 +27,7 @@ export function SideShell({ children }: { children: ReactNode }) {
     return () => {
       window.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      document.body.style.paddingRight = "";
     };
   }, [menuOpen]);
 
@@ -67,8 +71,6 @@ export function SideShell({ children }: { children: ReactNode }) {
           const pad = (bTarget - parseFloat(cs.borderBottomWidth) - contentH) / 2;
           side.style.paddingTop = `${pad}px`;
           side.style.paddingBottom = `${pad}px`;
-          // let the menu's close button sit in the same slot as the burger
-          side.style.setProperty("--bar-pad", `${pad}px`);
         }
       }
       const mainTop = (main.getBoundingClientRect().top + window.scrollY) / s;
@@ -192,6 +194,11 @@ export function SideShell({ children }: { children: ReactNode }) {
             <span />
             <span />
           </button>
+          <button className="menuClose" aria-label="Close" ref={closeRef} onClick={() => setMenuOpen(false)}>
+            <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true">
+              <path d="M4 4l16 16M20 4L4 20" />
+            </svg>
+          </button>
         </div>
         <div className="sideBottom">
           <CursorGrid
@@ -210,11 +217,6 @@ export function SideShell({ children }: { children: ReactNode }) {
             spotlight={0.3}
             clickPulse
           />
-          <button className="menuClose" aria-label="Close" ref={closeRef} onClick={() => setMenuOpen(false)}>
-            <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true">
-              <path d="M4 4l16 16M20 4L4 20" />
-            </svg>
-          </button>
           <nav className="sideNav">
             <ul onClick={() => setMenuOpen(false)}>
               <li>
