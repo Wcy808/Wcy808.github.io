@@ -1,4 +1,4 @@
-import { memo, type ElementType, type ReactNode } from "react";
+import { memo, useRef, type ElementType, type ReactNode } from "react";
 import { motion, type Variants } from "motion/react";
 
 type AnimationType =
@@ -59,23 +59,37 @@ const TextAnimate = memo(function TextAnimate({
   const text = typeof children === "string" ? children : "";
   const segments = splitText(text, by);
   const stagger = by === "character" ? 0.014 : 0.06;
+  // entrance animation plays on first mount only; later text swaps (language
+  // toggle) replace segments in place instead of replaying hundreds of blurs
+  const mountText = useRef(text);
+  const replay = mountText.current === text;
 
   return (
     <Component className={className}>
-      {segments.map((segment, index) => (
-        <motion.span
-          key={`${segment}-${index}`}
-          className={segmentClassName}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once }}
-          variants={animations[animation]}
-          transition={{ duration, delay: delay + index * stagger }}
-          style={{ display: "inline-block", whiteSpace: "pre" }}
-        >
-          {segment}
-        </motion.span>
-      ))}
+      {segments.map((segment, index) =>
+        replay ? (
+          <motion.span
+            key={`${segment}-${index}`}
+            className={segmentClassName}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once }}
+            variants={animations[animation]}
+            transition={{ duration, delay: delay + index * stagger }}
+            style={{ display: "inline-block", whiteSpace: "pre" }}
+          >
+            {segment}
+          </motion.span>
+        ) : (
+          <span
+            key={`${segment}-${index}`}
+            className={segmentClassName}
+            style={{ display: "inline-block", whiteSpace: "pre" }}
+          >
+            {segment}
+          </span>
+        ),
+      )}
     </Component>
   );
 });
