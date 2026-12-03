@@ -138,7 +138,13 @@ export function SideShell({ children }: { children: ReactNode }) {
     };
     align();
     window.addEventListener("resize", align);
-    return () => window.removeEventListener("resize", align);
+    // layout can shift after images/webfonts settle: re-snap once stable
+    window.addEventListener("load", align);
+    document.fonts?.ready?.then(() => align());
+    return () => {
+      window.removeEventListener("resize", align);
+      window.removeEventListener("load", align);
+    };
   }, [lang]);
 
   const ink = dark ? "#ffffff" : "#94a3b8";

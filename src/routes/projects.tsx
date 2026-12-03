@@ -2,6 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { projects, ui, type Lang } from "../content";
 import { useLang } from "../langContext";
 import { GithubIcon, SideShell } from "../sideShell";
+import { SectionHead } from "../sectionHead";
 import { TextAnimate } from "../textAnimate";
 
 export const Route = createFileRoute("/projects")({
@@ -70,21 +71,5 @@ function ProjectArticle({ project, lang }: { project: (typeof projects)[number];
         )}
       </div>
     </article>
-  );
-}
-
-function SectionHead({ index, title, sub }: { index: string; title: string; sub?: string }) {
-  return (
-    <div className="sectionHead">
-      <span className="sectionIndex">{index}</span>
-      <TextAnimate as="h2" className="sectionTitle">
-        {title}
-      </TextAnimate>
-      {sub && (
-        <TextAnimate as="p" className="sectionSub">
-          {sub}
-        </TextAnimate>
-      )}
-    </div>
   );
 }
