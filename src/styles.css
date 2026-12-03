@@ -696,6 +696,9 @@ html[data-mobile="true"] {
     width: 100%;
     gap: 0;
     height: auto;
+    /* sticky footer: on short pages the dashed rule + footer sit at the viewport bottom */
+    min-height: 100vh;
+    min-height: 100dvh;
     padding: 0;
   }
 
@@ -924,6 +927,7 @@ html[data-mobile="true"] {
   }
 
   main {
+    flex: 1;
     padding: 32px 16px 24px;
   }
 
