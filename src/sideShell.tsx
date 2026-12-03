@@ -56,13 +56,17 @@ export function SideShell({ children }: { children: ReactNode }) {
       if (!main) return;
       const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
       // mobile: drop the top bar's thick rule onto a horizontal grid line
+      // and keep the bar's content vertically centered within it
       if (document.documentElement.dataset.mobile === "true") {
         const side = document.querySelector<HTMLElement>(".side");
         if (side) {
+          const cs = getComputedStyle(side);
           const h = side.getBoundingClientRect().height;
           const bTarget = Math.round((h + 1) / 36) * 36 - 1;
-          const padB = parseFloat(getComputedStyle(side).paddingBottom);
-          side.style.paddingBottom = `${padB + (bTarget - h)}px`;
+          const contentH = side.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+          const pad = (bTarget - parseFloat(cs.borderBottomWidth) - contentH) / 2;
+          side.style.paddingTop = `${pad}px`;
+          side.style.paddingBottom = `${pad}px`;
         }
       }
       const mainTop = (main.getBoundingClientRect().top + window.scrollY) / s;
