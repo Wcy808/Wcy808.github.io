@@ -250,11 +250,6 @@ export function SideShell({ children }: { children: ReactNode }) {
             </ul>
           </nav>
           <div className="menuFoot">
-            <label className="langSwitch" aria-label="Switch language">
-              <input type="checkbox" checked={lang === "en"} onChange={toggle} />
-              <span>中</span>
-              <span>EN</span>
-            </label>
             <div className="sideSocial">
               <a href={profile.github} target="_blank" rel="noreferrer" title="GitHub">
                 <GithubIcon />

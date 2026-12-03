@@ -995,7 +995,7 @@ html[data-mobile="true"] {
   .menuFoot {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-end;
     width: 100%;
     margin-top: auto;
     padding-top: 24px;
