@@ -55,6 +55,16 @@ export function SideShell({ children }: { children: ReactNode }) {
       const main = document.querySelector("main");
       if (!main) return;
       const s = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--s")) || 1;
+      // mobile: drop the top bar's thick rule onto a horizontal grid line
+      if (document.documentElement.dataset.mobile === "true") {
+        const side = document.querySelector<HTMLElement>(".side");
+        if (side) {
+          const h = side.getBoundingClientRect().height;
+          const bTarget = Math.round((h + 1) / 36) * 36 - 1;
+          const padB = parseFloat(getComputedStyle(side).paddingBottom);
+          side.style.paddingBottom = `${padB + (bTarget - h)}px`;
+        }
+      }
       const mainTop = (main.getBoundingClientRect().top + window.scrollY) / s;
       main.querySelectorAll<HTMLElement>(".sectionHead, .article").forEach((el) => {
         const isHead = el.classList.contains("sectionHead");
@@ -81,12 +91,19 @@ export function SideShell({ children }: { children: ReactNode }) {
         const fy = (footer.getBoundingClientRect().top + window.scrollY) / s;
         const fTarget = Math.round((fy + 1) / 36) * 36 - 1;
         if (document.documentElement.dataset.mobile === "true") {
-          // the mobile footer is pinned to the viewport bottom: tune its
-          // bottom padding so the rule lands on a line without overflowing
-          const padB = parseFloat(fStyle.paddingBottom);
-          let delta = fy - fTarget;
-          if (padB + delta < 12) delta += 36;
-          footer.style.paddingBottom = `${padB + delta}px`;
+          // pinned (short) pages: bottom padding moves the rule;
+          // flowing (long) pages: only margin-top moves it
+          const pinned = document.documentElement.scrollHeight <= window.innerHeight + 1;
+          if (pinned) {
+            footer.style.marginTop = "";
+            const padB = parseFloat(fStyle.paddingBottom);
+            let delta = fy - fTarget;
+            if (padB + delta < 12) delta += 36;
+            footer.style.paddingBottom = `${padB + delta}px`;
+          } else {
+            footer.style.paddingBottom = "";
+            footer.style.marginTop = `${parseFloat(fStyle.marginTop) + fTarget - fy}px`;
+          }
         } else {
           footer.style.marginTop = `${parseFloat(fStyle.marginTop) + fTarget - fy}px`;
         }
@@ -182,7 +199,7 @@ export function SideShell({ children }: { children: ReactNode }) {
             clickPulse
           />
           <button className="menuClose" aria-label="Close" ref={closeRef} onClick={() => setMenuOpen(false)}>
-            <svg width="22" height="22" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="1.8" fill="none" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2" fill="none" aria-hidden="true">
               <path d="M4 4l16 16M20 4L4 20" />
             </svg>
           </button>
