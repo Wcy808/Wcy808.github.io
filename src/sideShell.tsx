@@ -67,6 +67,8 @@ export function SideShell({ children }: { children: ReactNode }) {
           const pad = (bTarget - parseFloat(cs.borderBottomWidth) - contentH) / 2;
           side.style.paddingTop = `${pad}px`;
           side.style.paddingBottom = `${pad}px`;
+          // let the menu's close button sit in the same slot as the burger
+          side.style.setProperty("--bar-pad", `${pad}px`);
         }
       }
       const mainTop = (main.getBoundingClientRect().top + window.scrollY) / s;

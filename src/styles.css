@@ -791,7 +791,7 @@ html[data-mobile="true"] {
   .menuClose {
     display: inline-flex;
     /* same slot and boxed look as the bar's burger button */
-    top: 10px;
+    top: var(--bar-pad, 16.5px);
     right: 16px;
     padding: 7px 8px;
     border: 2px solid var(--primary);
