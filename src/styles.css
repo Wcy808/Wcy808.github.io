@@ -1002,6 +1002,11 @@ html[data-mobile="true"] {
     border-top: 1px dashed color-mix(in srgb, var(--textFaint) 60%, var(--border));
   }
 
+  /* the footer copy serves desktop only; mobile keeps the bar switch */
+  .langSwitchFoot {
+    display: none;
+  }
+
   .footerExtras {
     display: flex;
     flex-direction: column;
