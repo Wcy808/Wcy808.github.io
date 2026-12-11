@@ -10,6 +10,8 @@
   --code: #c7254e;
   --codeBg: #f9f2f4;
   --shadow: rgba(0, 0, 0, 0.04);
+  /* matches the cursor-grid canvas lines so the pre-WebGL fallback is seamless */
+  --gridLine: rgba(148, 163, 184, 0.08);
   --serif:
     Georgia, "HiraMinProN-W6", "Source Han Serif CN", "Source Han Serif SC",
     "Noto Serif CJK SC", "Songti SC", "SimSun", serif;
@@ -29,6 +31,7 @@
     --code: #e08aa4;
     --codeBg: #2e2b2b;
     --shadow: rgba(255, 255, 255, 0.04);
+    --gridLine: rgba(255, 255, 255, 0.08);
   }
 }
 
@@ -43,10 +46,15 @@ html {
 body {
   margin: 0;
   background: var(--background);
+  /* same cell size / phase / ink as the cursor-grid canvas: the fallback
+     grid and the WebGL grid are indistinguishable, so no flash on refresh */
   background-image:
-    linear-gradient(to right, var(--shadow) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--shadow) 1px, transparent 1px);
-  background-size: 7px 7px;
+    linear-gradient(to right, var(--gridLine) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--gridLine) 1px, transparent 1px);
+  background-size:
+    calc(36px * var(--s, 1))
+    calc(36px * var(--s, 1));
+  background-position: calc(var(--grid-phase, 0) * var(--s, 1) * 1px) 0px;
   color: var(--text);
   font-family: var(--serif);
   line-height: 1.9;

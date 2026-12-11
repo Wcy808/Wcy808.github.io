@@ -15,6 +15,10 @@ export function SideShell({ children }: { children: ReactNode }) {
   const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
+    document.documentElement.style.setProperty("--grid-phase", String(gridPhase));
+  }, [gridPhase]);
+
+  useEffect(() => {
     document.documentElement.dataset.menu = menuOpen ? "open" : "closed";
     // compensate the scrollbar gutter so locking scroll never shifts the bar
     const gutter = window.innerWidth - document.documentElement.clientWidth;
